@@ -1,0 +1,63 @@
+# 通用全渠道展品与商品库存台账映射配置（脱敏示例）
+# Omnichannel Inventory & Showroom Stock Sync Configuration
+
+sync:
+  primary_key: "库存编号"
+  mode: "incremental"          # incremental | full-replace
+  batch_size: 500              # 飞书多维表格单次批量接口上限为 500
+  max_workers: 4               # 并发请求线程数
+  max_retries: 3               # 瞬态异常指数退避重试次数
+  preserve_empty_pk_rows: true # 清空或同步时保留无主键的手工补充记录
+  smoke_test_first_record: true
+  failed_records_dir: "output"
+
+# Excel 列名 -> 飞书多维表格字段名
+# 设为 null 表示显式忽略该字段（例如已废弃源列或飞书只读公式/关联列）
+column_mapping:
+  "库存编号": "库存编号"
+  "商品编码": "商品编码"
+  "品牌": "品牌"
+  "SKU名称": "SKU名称"
+  "是否特价处理": "是否特价处理"
+  "商品用途": "商品用途"
+  "OS展品": "是否现转展"
+  "销售状态": "销售状态"
+  "预留方式": "预留方式"
+  "归属区域": "归属区域"
+  "物流状态": "物流状态"
+  "商品价格": "商品价格"
+  "是否优选": "是否特惠商品"
+  "优选折扣": "特惠折扣"
+  "优选奖金": "特惠奖金"
+  "优选备注": "特惠备注"
+  "电池规格": "电池容量"
+  "主控屏": "行政互联屏"
+  "全景天幕": "全景天幕"
+  "选装包标签": "选装包标签"
+  "入库时间": "入库时间"
+  "是否保留质保权益": "是否保留质保权益"
+  "备注": "备注"
+  "旧版选装包": null
+  "系统公式列": null
+  "关联父记录": null
+
+exporter:
+  headless: true
+  storage_state_path: "auth_state.json"
+  download_dir: "downloads"
+  block_resource_types:
+    - "image"
+    - "font"
+    - "media"
+  poll_interval_sec: 3
+  poll_timeout_sec: 120
+  selectors:
+    dismiss_modal_button: 'role=button[name="OK"]'
+    username_input: 'role=textbox[name*="账号"]'
+    password_input: 'role=textbox[name*="密码"]'
+    login_button: 'role=button[name="登录"]'
+    export_trigger_button: ".export-trigger-btn"
+    confirm_export_button: 'role=button[name="继续导出"]'
+    top_row_status: ".vxe-body--row:nth-child(1) .task-status"
+    top_row_download_link: ".vxe-body--row:nth-child(1) .n-link__inner"
+    ready_status_text: "已完成"

@@ -1,0 +1,11 @@
+.env
+auth_state.json
+downloads/
+output/
+data/*.xlsx
+failed_records_*.json
+*.pyc
+__pycache__/
+.venv/
+.pytest_cache/
+.DS_Store
